@@ -297,6 +297,7 @@ class TFormDinPdoConnection
             $db['pass'] = $this->getPass();
             $db['type'] = $type;
             $db['opts'] = $this->getOpts();
+            $db['file'] = !empty($databese) ? $databese : $name;
         }
         
         $result['database'] = $databese;
@@ -592,6 +593,7 @@ class TFormDinPdoConnection
         return ArrayHelper::convertArray2PhpKeyValue($list, $colunaChave, $colunaValor, $typeCase);
     }
 
+
     /**
      * Executa um SELECT e transforma a lista de registros em um array associativo chave => valor
      *
@@ -605,7 +607,7 @@ class TFormDinPdoConnection
      * @param array|null $values    Array de parâmetros para bind (posicional '?')
      * @return array Array no formato key => value
      * @throws Exception Em caso de erro na execução do SQL
-     */    
+     */
     public function getArrayKeyValueBySql($colunaChave, $colunaValor, $sql, $values = null)
     {
         $resultList = $this->executeSql($sql, $values);
