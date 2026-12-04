@@ -50,7 +50,7 @@ use PHPUnit\Framework\TestCase;
 
 class FormDinHelperTest extends TestCase
 {
-    public $formDinVersion = '5.15.2';
+    public $formDinVersion = '5.16.0';
     public $adiantiVersion = '8.4.0.1';
 
     public function testVersion()
