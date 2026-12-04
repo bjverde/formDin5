@@ -57,14 +57,14 @@ class ServerHelper
      * @param string $atributeName
      * @return string|mixed
      * @codeCoverageIgnore
-     */
-    public static function get($atributeName)
+     */     
+    public static function get($atributeName) 
     {
         $result = ArrayHelper::get($_SERVER,$atributeName);
         return $result;
-    }
-
-    /**
+    }    
+    
+    /**`
      * Retorna a URL atual completa
      * https://stackoverflow.com/questions/6768793/get-the-full-url-in-php
      *
@@ -92,7 +92,7 @@ class ServerHelper
      * @return string
      * @codeCoverageIgnore
      */
-    public static function getQueryString()
+    public static function getQueryString() 
     {
         $pageURL = self::getCurrentUrl(true);
         $url = explode('?', $pageURL);
@@ -105,7 +105,7 @@ class ServerHelper
      * @return string
      * @codeCoverageIgnore
      */
-    public static function getHomeUrl()
+    public static function getHomeUrl() 
     {
         $pageURL = self::getCurrentUrl();
         $url = explode('engine.php', $pageURL);
@@ -152,8 +152,8 @@ class ServerHelper
 
     public static function getClientAgent(){
         $agent = ArrayHelper::get($_SERVER,'HTTP_USER_AGENT');
-        return $agent;
-    }
+        return $agent; 
+    }     
 
     /**
      * Return string with Device Type of client
@@ -202,7 +202,7 @@ class ServerHelper
                 return true;
             }
         }
-
+        
         if($testPort==true){
             // 4. Fallback: verificar a porta do servidor. A porta 443 é a padrão para HTTPS.
             // É menos comum, mas pode ser um último recurso útil.
